@@ -433,8 +433,9 @@ const keyDots = `<span class="r fx"><span class="tag t1" style="background:none;
 /* ---------- shell ---------- */
 function nav() {
   const wait = mine().filter((l) => !l.owner).length, tk = tickets().filter((t) => t.st === 'new').length, m = S.role === 'member';
-  const n = [['dashboard', 'grid', 'Dashboard'], boss() ? ['g', 'bag', 'Sales', [['leads', 'Leads', wait], ['salesset', 'Sales settings']]] : ['leads', 'bag', 'Leads', m ? 0 : wait], ['g', 'cal', 'Activities', [['calendar', 'Calendar'], ['tasks', 'Tasks'], ['meetings', meetName()], ['calls', 'Calls']]], ['support', 'help', 'Support', tk]];
+  const n = [['dashboard', 'grid', 'Dashboard'], boss() ? ['g', 'bag', 'Sales', [['leads', 'Leads', wait], ['salesset', 'Sales settings']]] : ['leads', 'bag', 'Leads', m ? 0 : wait], ['g', 'cal', 'Activities', [['calendar', 'Calendar'], ['tasks', 'Tasks'], ['meetings', meetName()], ['calls', 'Calls']]]];
   if (!m) n.push(['payments', 'rupee', 'Accounts'], ['g', 'chart', 'Reports', [['reports', 'Sales report'], ['myreports', 'My reports'], ['forecast', 'Forecast'], ['targets', 'Team targets']]], ['g', 'users', 'Team', [['attendance', 'Attendance'], ['location', 'Location']]]);
+  n.push(['support', 'help', 'Support', tk]);
   if (!m) n.push(['settings', 'gear', 'Settings']);
   return n;
 }
